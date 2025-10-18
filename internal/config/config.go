@@ -21,8 +21,11 @@ type HTTPServer struct {
 }
 
 func MustLoad() *Config {
-	configPath := os.Getenv("CONFIG_PATH")
-	if configPath == " " {
+
+	configPath, flag := os.LookupEnv("CONFIG_PATH")
+
+	// check if variable set
+	if !flag || configPath == "" {
 		log.Fatal("CONFIG_PATH is not set")
 	}
 
